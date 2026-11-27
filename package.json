@@ -1,0 +1,22 @@
+{
+  "name": "cab-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal driver console for trips, earnings, expenses and vehicle costs",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "db:start": "/usr/lib/postgresql/16/bin/pg_ctl -D .pgdata -l .pgdata/postgres.log -o \"-p 5433 -k /tmp\" start",
+    "db:stop": "/usr/lib/postgresql/16/bin/pg_ctl -D .pgdata stop",
+    "db:status": "/usr/lib/postgresql/16/bin/pg_ctl -D .pgdata status",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed",
+    "build": "npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
